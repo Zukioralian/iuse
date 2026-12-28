@@ -33,14 +33,35 @@ omni-iuse arch --no-color
 `/etc/os-release`. Интерфейс русский на локалях `ru` и `uk`, на
 остальных английский.
 
-## Сборка
+## Установка
 
-```bash
-cargo build --release
-./build-small.sh   # nightly build-std и копия, упакованная UPX
+Через Cargo:
+
+```sh
+cargo install omni-iuse
 ```
 
-Зависимость одна, `libc`, нужна для размера терминала и raw-режима.
+Homebrew:
+
+```sh
+brew install Zukioralian/tap/omni-iuse
+```
+
+mise:
+
+```sh
+mise use -g github:Zukioralian/omni-iuse
+```
+
+Готовые архивы лежат на [странице релизов](https://github.com/Zukioralian/omni-iuse/releases).
+
+Из исходников:
+
+```sh
+git clone https://github.com/Zukioralian/omni-iuse
+cd omni-iuse
+cargo build --release
+```
 
 ## Размер
 
