@@ -1,3 +1,5 @@
+[Русский](README.ru.md)
+
 # omni-iuse
 
 Prints `I USE ARCH BTW` in big ASCII letters. Pick any of 432 distros or
