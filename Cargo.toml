@@ -1,0 +1,16 @@
+[package]
+name = "omni-iuse"
+version = "0.1.0"
+edition = "2024"
+description = "I USE <DISTRO> BTW — ASCII-art banners for 432 distros and 72 DEs/WMs"
+license = "MIT"
+
+[dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
