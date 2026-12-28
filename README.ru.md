@@ -35,6 +35,18 @@ omni-iuse arch --no-color
 
 ## Установка
 
+Скрипт установки спросит способ, папку и нужен ли алиас `iuse`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Zukioralian/omni-iuse/main/install.sh | sh
+```
+
+На Windows:
+
+```powershell
+irm https://raw.githubusercontent.com/Zukioralian/omni-iuse/main/install.ps1 | iex
+```
+
 Через Cargo:
 
 ```sh
