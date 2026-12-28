@@ -2,6 +2,8 @@
 
 # omni-iuse
 
+![omni-iuse](docs/images/banner.svg)
+
 Prints `I USE ARCH BTW` in big ASCII letters. Pick any of 432 distros or
 72 desktops and window managers, pick a color, done. For screenshots,
 mostly r/unixporn.
