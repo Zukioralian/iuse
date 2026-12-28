@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin]
+        target: [x86_64-unknown-linux-musl, aarch64-unknown-linux-musl, x86_64-apple-darwin, aarch64-apple-darwin, x86_64-pc-windows-gnu]
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -24,8 +24,8 @@ jobs:
       - run: cargo zigbuild --release --target ${{ matrix.target }}
       - run: |
           mkdir -p dist
-          cp target/${{ matrix.target }}/release/omni-iuse dist/
-          tar -czf omni-iuse-${{ matrix.target }}.tar.gz -C dist omni-iuse
+          cp target/${{ matrix.target }}/release/omni-iuse* dist/
+          tar -czf omni-iuse-${{ matrix.target }}.tar.gz -C dist .
       - uses: actions/upload-artifact@v4
         with:
           name: omni-iuse-${{ matrix.target }}
