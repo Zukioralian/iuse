@@ -32,14 +32,35 @@ Run it with no arguments and no TTY and it reads your distro from
 `/etc/os-release`. The interface is Russian on `ru` and `uk` locales,
 English everywhere else.
 
-## Build
+## Install
 
-```bash
-cargo build --release
-./build-small.sh   # nightly build-std, plus a UPX-packed copy
+With Cargo:
+
+```sh
+cargo install omni-iuse
 ```
 
-One dependency, `libc`, for terminal size and raw mode.
+Homebrew:
+
+```sh
+brew install Zukioralian/tap/omni-iuse
+```
+
+mise:
+
+```sh
+mise use -g github:Zukioralian/omni-iuse
+```
+
+Ready-made archives are on the [releases page](https://github.com/Zukioralian/omni-iuse/releases).
+
+From source:
+
+```sh
+git clone https://github.com/Zukioralian/omni-iuse
+cd omni-iuse
+cargo build --release
+```
 
 ## Size
 
