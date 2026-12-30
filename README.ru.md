@@ -4,15 +4,14 @@
 
 ![omni-iuse](docs/images/banner.svg)
 
-Печатает `I USE ARCH BTW` большими ASCII-буквами. Выбираете любой из
-432 дистрибутивов или 72 окружений и оконных менеджеров, выбираете
-цвет, готово. В основном для скриншотов, чаще всего для r/unixporn.
+Печатает `I USE ARCH BTW` большими ASCII-буквами. Любой из 454
+дистрибутивов или 109 рабочих окружений и оконных менеджеров, цвет на
+выбор, готово. В основном для скриншотов и r/unixporn.
 
-Это мой Python-проект [iuse](https://github.com/Zukioralian/iuse),
-переписанный на Rust. Списки те же, баннеры те же, байт в байт во
-всех трех размерах. Меню теперь на чистом терминальном ANSI вместо
-curses, а данные вшиты в бинарник, так что файлов каталога грузить не
-надо.
+Это рерайт моего Python [iuse](https://github.com/Zukioralian/iuse) на
+Rust. Баннеры те же, байт в байт во всех трёх размерах. Меню на сыром
+терминальном ANSI вместо curses, данные зашиты в бинарник, файлов
+каталога грузить не надо.
 
 ## Использование
 
@@ -20,69 +19,82 @@ curses, а данные вшиты в бинарник, так что файло
 omni-iuse              # меню: дистрибутив или DE/WM, поиск, цвет
 omni-iuse arch         # баннер дистрибутива
 omni-iuse -d kde       # баннер DE/WM
+omni-iuse -d auto      # DE/WM из XDG_CURRENT_DESKTOP / DESKTOP_SESSION
 omni-iuse -r           # случайный дистрибутив
-omni-iuse -l           # все 432 дистрибутива
-omni-iuse --list-de    # все 72 DE/WM
+omni-iuse -l           # все 454 дистрибутивов
+omni-iuse --list-de    # все 109 DE/WM
 omni-iuse arch -c red          # имя цвета, ANSI 0-255 или #RRGGBB
 omni-iuse arch -g red,blue     # градиент
 omni-iuse arch -b big          # small, big или mini
 omni-iuse arch --no-color
 ```
 
-Если запустить без аргументов и без TTY, дистрибутив прочитается из
-`/etc/os-release`. Интерфейс русский на локалях `ru` и `uk`, на
-остальных английский.
+Без аргументов и без TTY дистрибутив читается из `/etc/os-release`.
+Интерфейс русский на локалях `ru` и `uk`, в остальных английский.
 
-## Установка
+## Раскладки, логотипы, пресеты
 
-Скрипт установки спросит способ, папку и нужен ли алиас `iuse`:
+Три раскладки: большой баннер, компактная строка с логотипом и
+карточка с логотипом. У известных дистрибутивов и окружений логотип
+нарисован руками, у остальных монограмма первой буквы в скруглённой
+рамке. Логотип красится цветом или градиентом баннера.
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/Zukioralian/omni-iuse/main/install.sh | sh
+```bash
+omni-iuse arch --layout card
+omni-iuse -d hyprland --layout compact
+omni-iuse nixos --logo --preset rainbow
+omni-iuse arch --preset neon
 ```
 
-На Windows:
+Пресеты: classic, neon, pastel, sunset, ocean, matrix, mono, rainbow.
+Пресет задаёт truecolor-градиент, тему и раскладку. Явные флаги и
+значения конфига важнее пресета, явный цвет `-c` тоже. Раскладки
+влезают в ширину терминала, тема карточки и `--bg` красят фон и в
+терминале. Короткие флаги берут значение вплотную (`-cred`,
+`-dhyprland`), `--` заканчивает разбор опций, булевые флаги
+понимают `=false`.
 
-```powershell
-irm https://raw.githubusercontent.com/Zukioralian/omni-iuse/main/install.ps1 | iex
+Конфиг лежит в `~/.config/omni-iuse/config` (или `$XDG_CONFIG_HOME`),
+по одному `key=value` в строке: color, gradient, gradient-type,
+banner, layout, theme, preset, de, distro, export, output, scale,
+width, height, padding, bg, logo, no-color. `--config PATH` читает
+другой файл, `--no-config` пропускает конфиг. Командная строка
+важнее конфига.
+
+## Экспорт
+
+```bash
+omni-iuse arch --layout card --export png -o arch.png
+omni-iuse arch --export svg -o arch.svg
+omni-iuse arch --export json
+omni-iuse arch --export jpg --width 1600 -o arch.jpg
 ```
 
-Через Cargo:
+Форматы: txt, ansi, json, svg, html, png, jpg, gif, bmp, ppm.
+Растровые форматы кодируются своими энкодерами, без зависимости от
+картиночных библиотек, как в omni-fetch. `--scale` задаёт пиксели на
+ячейку, `--width` и `--height` точный размер картинки, `--padding`
+отступ, `--theme dark|light` и `--bg COLOR` фон. `--no-color` экспортирует монохромно. Текстовые форматы
+идут в stdout, если `-o` не дал файл. Бинарные форматы в терминал
+не печатаются.
 
-```sh
-cargo install omni-iuse
-```
+## Сборка
 
-Homebrew:
-
-```sh
-brew install Zukioralian/tap/omni-iuse
-```
-
-mise:
-
-```sh
-mise use -g github:Zukioralian/omni-iuse
-```
-
-Готовые архивы лежат на [странице релизов](https://github.com/Zukioralian/omni-iuse/releases).
-
-Из исходников:
-
-```sh
-git clone https://github.com/Zukioralian/omni-iuse
-cd omni-iuse
+```bash
 cargo build --release
+./build-small.sh   # nightly build-std и копия под UPX
 ```
+
+Одна зависимость, `libc`, для размера терминала и сырого режима.
 
 ## Размер
 
 | | байт |
 |---|---|
-| omni-iuse, build-small | 165 480 |
-| omni-iuse, UPX | 56 580 |
+| omni-iuse, build-small | 265 984 |
+| omni-iuse, release | 549 176 |
 | iuse.py, оригинал | 64 716, плюс интерпретатор Python |
 
-Упакованный бинарник меньше Python-скрипта, который он заменяет.
+MIT. Списки и шрифт из оригинального iuse, расширены в 0.2.0.
 
-MIT. Списки и шрифт взяты из оригинального iuse.
+English version: [README.md](README.md)

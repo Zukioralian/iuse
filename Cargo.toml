@@ -1,9 +1,12 @@
 [package]
 name = "omni-iuse"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
-description = "I USE <DISTRO> BTW — ASCII-art banners for 432 distros and 72 DEs/WMs"
+description = "I USE <DISTRO> BTW — ASCII-art banners for 454 distros and 109 DEs/WMs"
 license = "MIT"
+repository = "https://github.com/Zukioralian/omni-iuse"
+
+exclude = ["screenshots/**", "comparison*", "comparison/**"]
 
 [dependencies]
 libc = "0.2"
