@@ -39,12 +39,12 @@ fn t(ru: bool, key: &str) -> &'static str {
         (true, "total_distros") => "Всего: %d дистрибутивов.",
         (true, "total_des") => "Всего: %d DE/WM.",
         (true, "cancelled") => "Отменено.",
-        (true, "not_in_base") => "(«%s» нет в базе — напечатал как есть. Список: -l)",
-        (true, "not_in_base_de") => "(«%s» нет в базе DE/WM — напечатал как есть. Список: --list-de)",
-        (true, "no_detect") => "Не смог определить дистрибутив. Укажи явно: omni-iuse arch",
+        (true, "not_in_base") => "(«%s» нет в базе: напечатал как есть. Список: -l)",
+        (true, "not_in_base_de") => "(«%s» нет в базе DE/WM: напечатал как есть. Список: --list-de)",
+        (true, "no_detect") => "Не смог определить дистрибутив. Укажи явно: iuse arch",
         (true, "bad_color") => "Непонятный цвет «%s». Примеры: red, 196, #ff8800",
         (true, "bad_gradient") => "Непонятный градиент «%s». Нужно ≥2 цветов через запятую, напр.: red,blue",
-        (true, "no_detect_de") => "Не смог определить DE/WM из XDG_CURRENT_DESKTOP и DESKTOP_SESSION. Укажи явно: omni-iuse -d hyprland",
+        (true, "no_detect_de") => "Не смог определить DE/WM из XDG_CURRENT_DESKTOP и DESKTOP_SESSION. Укажи явно: iuse -d hyprland",
         (true, "bad_export") => "Непонятный формат экспорта «%s». Форматы: txt, ansi, json, svg, html, png, jpg, gif, bmp, ppm",
         (true, "export_tty") => "Бинарный экспорт в терминал не печатаю. Укажи файл: -o banner.png",
         (true, "export_wrote") => "Записано: %s",
@@ -54,12 +54,12 @@ fn t(ru: bool, key: &str) -> &'static str {
         (_, "total_distros") => "Total: %d distributions.",
         (_, "total_des") => "Total: %d DEs/WMs.",
         (_, "cancelled") => "Cancelled.",
-        (_, "not_in_base") => "(\"%s\" is not in the database — printed as-is. List: -l)",
-        (_, "not_in_base_de") => "(\"%s\" is not in the DE/WM database — printed as-is. List: --list-de)",
-        (_, "no_detect") => "Could not detect your distro. Specify it: omni-iuse arch",
+        (_, "not_in_base") => "(\"%s\" is not in the database: printed as-is. List: -l)",
+        (_, "not_in_base_de") => "(\"%s\" is not in the DE/WM database: printed as-is. List: --list-de)",
+        (_, "no_detect") => "Could not detect your distro. Specify it: iuse arch",
         (_, "bad_color") => "Unknown color \"%s\". Examples: red, 196, #ff8800",
         (_, "bad_gradient") => "Unknown gradient \"%s\". Need >=2 comma-separated colors, e.g. red,blue",
-        (_, "no_detect_de") => "Could not detect a DE/WM from XDG_CURRENT_DESKTOP and DESKTOP_SESSION. Specify it: omni-iuse -d hyprland",
+        (_, "no_detect_de") => "Could not detect a DE/WM from XDG_CURRENT_DESKTOP and DESKTOP_SESSION. Specify it: iuse -d hyprland",
         (_, "bad_export") => "Unknown export format \"%s\". Formats: txt, ansi, json, svg, html, png, jpg, gif, bmp, ppm",
         (_, "export_tty") => "Refusing to print binary export to a terminal. Give a file: -o banner.png",
         (_, "export_wrote") => "Wrote: %s",
@@ -510,16 +510,16 @@ fn interactive(ru: bool) -> Option<(&'static str, usize, Chosen)> {
         if ru { "DE / WM (рабочее окружение)".into() } else { "DE / WM (desktop environment)".into() },
     ];
     let mode = pick(
-        if ru { "iuse — что флексим?" } else { "iuse — what are you repping?" },
-        if ru { " ↑↓ · Enter — выбрать · Esc — выход" } else { " ↑↓ · Enter — select · Esc — quit" },
+        if ru { "iuse: что флексим?" } else { "iuse: what are you repping?" },
+        if ru { " ↑↓ · Enter: выбрать · Esc: выход" } else { " ↑↓ · Enter: select · Esc: quit" },
         &mode_items)?;
     let (catalog, kind): (&[(&str,&str,u16)], &'static str) =
         if mode == 0 { (DISTROS, "distro") } else { (DES, "de") };
     let idx = pick_search(
-        if ru { if mode == 0 { " iuse — шаг 2/3: выбери дистрибутив" } else { " iuse — шаг 2/3: выбери DE / WM" } }
-        else if mode == 0 { " iuse — step 2/3: pick a distro" } else { " iuse — step 2/3: pick a DE / WM" },
-        if ru { " Печатай для поиска · ↑↓ · Enter — далее · Esc — назад" }
-        else { " Type to search · ↑↓ · Enter — next · Esc — back" },
+        if ru { if mode == 0 { " iuse: шаг 2/3: выбери дистрибутив" } else { " iuse: шаг 2/3: выбери DE / WM" } }
+        else if mode == 0 { " iuse: step 2/3: pick a distro" } else { " iuse: step 2/3: pick a DE / WM" },
+        if ru { " Печатай для поиска · ↑↓ · Enter: далее · Esc: назад" }
+        else { " Type to search · ↑↓ · Enter: next · Esc: back" },
         catalog, ru)?;
     let entry = catalog[idx];
     let mut items = vec![if ru { format!("По умолчанию (цвет {})", entry.1) }
@@ -527,21 +527,21 @@ fn interactive(ru: bool) -> Option<(&'static str, usize, Chosen)> {
     for (r, e, _) in PALETTE { items.push(if ru { r.to_string() } else { e.to_string() }); }
     items.push(if ru { "Градиент (несколько цветов)…".into() } else { "Gradient (multiple colors)…".into() });
     let c = pick(
-        &format!(" iuse — {}: {} {}", if ru { "шаг 3/3" } else { "step 3/3" },
+        &format!(" iuse: {}: {} {}", if ru { "шаг 3/3" } else { "step 3/3" },
                  if ru { "цвет для" } else { "color for" }, entry.1),
-        if ru { " ↑↓ · Enter — выбрать · Esc — назад" } else { " ↑↓ · Enter — select · Esc — back" },
+        if ru { " ↑↓ · Enter: выбрать · Esc: назад" } else { " ↑↓ · Enter: select · Esc: back" },
         &items)?;
     let chosen = if c == 0 { Chosen::One(Color::Ansi(entry.2)) }
         else if c <= PALETTE.len() { Chosen::One(Color::Ansi(PALETTE[c - 1].2)) }
         else {
             // gradient: pick 2..=4 palette colors, then type
             let counts: Vec<String> = (2..=4).map(|n| n.to_string()).collect();
-            let n = pick(if ru { " iuse — градиент: сколько цветов?" } else { " iuse — gradient: how many colors?" },
+            let n = pick(if ru { " iuse: градиент: сколько цветов?" } else { " iuse: gradient: how many colors?" },
                          " ↑↓ · Enter · Esc", &counts)? + 2;
             let names: Vec<String> = PALETTE.iter().map(|(r, e, _)| if ru { r.to_string() } else { e.to_string() }).collect();
             let mut stops = Vec::new();
             for i in 0..n {
-                let p = pick(&format!(" iuse — {} {}/{}", if ru { "градиент: цвет" } else { "gradient: color" }, i + 1, n),
+                let p = pick(&format!(" iuse: {} {}/{}", if ru { "градиент: цвет" } else { "gradient: color" }, i + 1, n),
                              " ↑↓ · Enter · Esc", &names)?;
                 stops.push(Color::Ansi(PALETTE[p].2));
             }
@@ -550,7 +550,7 @@ fn interactive(ru: bool) -> Option<(&'static str, usize, Chosen)> {
                 if ru { "Вертикальный (↓)".into() } else { "Vertical (↓)".into() },
                 if ru { "Диагональный (↘)".into() } else { "Diagonal (↘)".into() },
             ];
-            let gt = pick(if ru { " iuse — тип градиента" } else { " iuse — gradient type" },
+            let gt = pick(if ru { " iuse: тип градиента" } else { " iuse: gradient type" },
                           " ↑↓ · Enter · Esc", &types)?;
             Chosen::Grad(stops, ["horizontal","vertical","diagonal"][gt].to_string())
         };
@@ -559,9 +559,9 @@ fn interactive(ru: bool) -> Option<(&'static str, usize, Chosen)> {
 
 fn help(ru: bool) {
     if ru {
-        say("usage: omni-iuse [-h] [-r] [-l] [-c COLOR] [-g GRADIENT]\n                [--gradient-type {{horizontal,vertical,diagonal}}]\n                [-b {{small,big,mini}}] [-d DE] [--list-de] [--no-color]\n                [--layout {{banner,compact,card}}] [--logo] [--theme {{dark,light}}]\n                [--preset NAME] [--config PATH] [--no-config]\n                [--export FORMAT] [-o PATH] [--scale N] [--width PX]\n                [--height PX] [--padding PX] [--bg COLOR]\n                [--version] [distro]\n\nI USE <DISTRO> BTW — флексим дистрибутивом.\n\npositional arguments:\n  distro                имя дистрибутива (см. -l)\n\noptions:\n  -h, --help            показать помощь\n  -r, --random          случайный дистрибутив\n  -l, --list            показать все дистрибутивы\n  -c, --color COLOR     цвет: имя (red…), код 0-255 или #RRGGBB\n  -g, --gradient GRADIENT\n                        градиент: цвета через запятую, напр. red,blue или #f00,#00f\n  --gradient-type {{horizontal,vertical,diagonal}}\n                        тип градиента: horizontal | vertical | diagonal\n  -b, --banner {{small,big,mini}}\n                        размер шрифта\n  -d, --de DE           вывести DE/WM вместо дистрибутива: kde, gnome, hyprland, i3…\n                        auto — определить из XDG_CURRENT_DESKTOP и DESKTOP_SESSION\n  --detect-de           то же, что -d auto\n  --list-de             показать все DE и WM\n  --layout {{banner,compact,card}}\n                        раскладка: большой баннер, компактная строка с логотипом\n                        или карточка с логотипом\n  --logo, --no-logo     показать или скрыть ASCII-логотип\n  --theme {{dark,light}}  тема экспорта и карточки\n  --preset NAME         classic, neon, pastel, sunset, ocean, matrix, mono, rainbow\n  --config PATH         конфиг key=value (по умолчанию ~/.config/omni-iuse/config)\n  --no-config           не читать конфиг\n  --export FORMAT       txt, ansi, json, svg, html, png, jpg, gif, bmp, ppm\n  -o, --output PATH     файл экспорта (текст по умолчанию в stdout)\n  --scale N             пикселей на ячейку картинки (высота ячейки вдвое больше)\n  --width PX, --height PX\n                        размер картинки в пикселях\n  --padding PX          отступ картинки в пикселях\n  --bg COLOR            фон картинки и карточки\n  --no-color            отключить цвет\n  --version             версия\n\nБез аргументов: меню выбора, затем меню цвета (можно градиент).");
+        say("usage: iuse [-h] [-r] [-l] [-c COLOR] [-g GRADIENT]\n                [--gradient-type {{horizontal,vertical,diagonal}}]\n                [-b {{small,big,mini}}] [-d DE] [--list-de] [--no-color]\n                [--layout {{banner,compact,card}}] [--logo] [--theme {{dark,light}}]\n                [--preset NAME] [--config PATH] [--no-config]\n                [--export FORMAT] [-o PATH] [--scale N] [--width PX]\n                [--height PX] [--padding PX] [--bg COLOR]\n                [--version] [distro]\n\nI USE <DISTRO> BTW: флексим дистрибутивом.\n\npositional arguments:\n  distro                имя дистрибутива (см. -l)\n\noptions:\n  -h, --help            показать помощь\n  -r, --random          случайный дистрибутив\n  -l, --list            показать все дистрибутивы\n  -c, --color COLOR     цвет: имя (red…), код 0-255 или #RRGGBB\n  -g, --gradient GRADIENT\n                        градиент: цвета через запятую, напр. red,blue или #f00,#00f\n  --gradient-type {{horizontal,vertical,diagonal}}\n                        тип градиента: horizontal | vertical | diagonal\n  -b, --banner {{small,big,mini}}\n                        размер шрифта\n  -d, --de DE           вывести DE/WM вместо дистрибутива: kde, gnome, hyprland, i3…\n                        auto: определить из XDG_CURRENT_DESKTOP и DESKTOP_SESSION\n  --detect-de           то же, что -d auto\n  --list-de             показать все DE и WM\n  --layout {{banner,compact,card}}\n                        раскладка: большой баннер, компактная строка с логотипом\n                        или карточка с логотипом\n  --logo, --no-logo     показать или скрыть ASCII-логотип\n  --theme {{dark,light}}  тема экспорта и карточки\n  --preset NAME         classic, neon, pastel, sunset, ocean, matrix, mono, rainbow\n  --config PATH         конфиг key=value (по умолчанию ~/.config/iuse/config)\n  --no-config           не читать конфиг\n  --export FORMAT       txt, ansi, json, svg, html, png, jpg, gif, bmp, ppm\n  -o, --output PATH     файл экспорта (текст по умолчанию в stdout)\n  --scale N             пикселей на ячейку картинки (высота ячейки вдвое больше)\n  --width PX, --height PX\n                        размер картинки в пикселях\n  --padding PX          отступ картинки в пикселях\n  --bg COLOR            фон картинки и карточки\n  --no-color            отключить цвет\n  --version             версия\n\nБез аргументов: меню выбора, затем меню цвета (можно градиент).");
     } else {
-        say("usage: omni-iuse [-h] [-r] [-l] [-c COLOR] [-g GRADIENT]\n                [--gradient-type {{horizontal,vertical,diagonal}}]\n                [-b {{small,big,mini}}] [-d DE] [--list-de] [--no-color]\n                [--layout {{banner,compact,card}}] [--logo] [--theme {{dark,light}}]\n                [--preset NAME] [--config PATH] [--no-config]\n                [--export FORMAT] [-o PATH] [--scale N] [--width PX]\n                [--height PX] [--padding PX] [--bg COLOR]\n                [--version] [distro]\n\nI USE <DISTRO> BTW — flex your distro.\n\npositional arguments:\n  distro                distro name (see -l)\n\noptions:\n  -h, --help            show this help\n  -r, --random          random distro\n  -l, --list            list all distributions\n  -c, --color COLOR     color: name (red…), code 0-255 or #RRGGBB\n  -g, --gradient GRADIENT\n                        gradient: comma-separated colors, e.g. red,blue or #f00,#00f\n  --gradient-type {{horizontal,vertical,diagonal}}\n                        gradient type: horizontal | vertical | diagonal\n  -b, --banner {{small,big,mini}}\n                        banner size\n  -d, --de DE           print a DE/WM instead of a distro: kde, gnome, hyprland, i3…\n                        auto — detect from XDG_CURRENT_DESKTOP and DESKTOP_SESSION\n  --detect-de           same as -d auto\n  --list-de             list all DEs and WMs\n  --layout {{banner,compact,card}}\n                        layout: big banner, compact line with logo,\n                        or a card with logo\n  --logo, --no-logo     show or hide the ASCII logo\n  --theme {{dark,light}}  export and card theme\n  --preset NAME         classic, neon, pastel, sunset, ocean, matrix, mono, rainbow\n  --config PATH         key=value config (default ~/.config/omni-iuse/config)\n  --no-config           do not read the config\n  --export FORMAT       txt, ansi, json, svg, html, png, jpg, gif, bmp, ppm\n  -o, --output PATH     export file (text formats default to stdout)\n  --scale N             pixels per image cell (cell height is twice that)\n  --width PX, --height PX\n                        image size in pixels\n  --padding PX          image padding in pixels\n  --bg COLOR            image and card background\n  --no-color            disable color\n  --version             version\n\nNo arguments: pick menu, then color menu (gradient available).");
+        say("usage: iuse [-h] [-r] [-l] [-c COLOR] [-g GRADIENT]\n                [--gradient-type {{horizontal,vertical,diagonal}}]\n                [-b {{small,big,mini}}] [-d DE] [--list-de] [--no-color]\n                [--layout {{banner,compact,card}}] [--logo] [--theme {{dark,light}}]\n                [--preset NAME] [--config PATH] [--no-config]\n                [--export FORMAT] [-o PATH] [--scale N] [--width PX]\n                [--height PX] [--padding PX] [--bg COLOR]\n                [--version] [distro]\n\nI USE <DISTRO> BTW: flex your distro.\n\npositional arguments:\n  distro                distro name (see -l)\n\noptions:\n  -h, --help            show this help\n  -r, --random          random distro\n  -l, --list            list all distributions\n  -c, --color COLOR     color: name (red…), code 0-255 or #RRGGBB\n  -g, --gradient GRADIENT\n                        gradient: comma-separated colors, e.g. red,blue or #f00,#00f\n  --gradient-type {{horizontal,vertical,diagonal}}\n                        gradient type: horizontal | vertical | diagonal\n  -b, --banner {{small,big,mini}}\n                        banner size\n  -d, --de DE           print a DE/WM instead of a distro: kde, gnome, hyprland, i3…\n                        auto: detect from XDG_CURRENT_DESKTOP and DESKTOP_SESSION\n  --detect-de           same as -d auto\n  --list-de             list all DEs and WMs\n  --layout {{banner,compact,card}}\n                        layout: big banner, compact line with logo,\n                        or a card with logo\n  --logo, --no-logo     show or hide the ASCII logo\n  --theme {{dark,light}}  export and card theme\n  --preset NAME         classic, neon, pastel, sunset, ocean, matrix, mono, rainbow\n  --config PATH         key=value config (default ~/.config/iuse/config)\n  --no-config           do not read the config\n  --export FORMAT       txt, ansi, json, svg, html, png, jpg, gif, bmp, ppm\n  -o, --output PATH     export file (text formats default to stdout)\n  --scale N             pixels per image cell (cell height is twice that)\n  --width PX, --height PX\n                        image size in pixels\n  --padding PX          image padding in pixels\n  --bg COLOR            image and card background\n  --no-color            disable color\n  --version             version\n\nNo arguments: pick menu, then color menu (gradient available).");
     }
 }
 
@@ -642,11 +642,11 @@ fn parse_bool(v: &str) -> Result<bool, String> {
 fn config_path() -> Option<std::path::PathBuf> {
     if let Ok(x) = std::env::var("XDG_CONFIG_HOME") {
         if !x.is_empty() {
-            return Some(std::path::PathBuf::from(x).join("omni-iuse/config"));
+            return Some(std::path::PathBuf::from(x).join("iuse/config"));
         }
     }
     std::env::var("HOME").ok()
-        .map(|h| std::path::PathBuf::from(h).join(".config/omni-iuse/config"))
+        .map(|h| std::path::PathBuf::from(h).join(".config/iuse/config"))
 }
 
 fn load_config(path: &std::path::Path) -> Result<Opts, String> {
@@ -962,7 +962,7 @@ fn main() {
         let a = args[i].clone();
         if positional_only || !a.starts_with('-') || a == "-" {
             if cli.distro.is_some() {
-                eprintln!("omni-iuse: unexpected argument: {a}");
+                eprintln!("iuse: unexpected argument: {a}");
                 std::process::exit(2);
             }
             cli.distro = Some(a);
@@ -996,13 +996,13 @@ fn main() {
                         match args.get(i) {
                             Some(v) if !v.starts_with('-') || v == "-" => v.clone(),
                             _ => {
-                                eprintln!("omni-iuse: option -{ch} requires a value");
+                                eprintln!("iuse: option -{ch} requires a value");
                                 std::process::exit(2);
                             }
                         }
                     };
                     if let Err(e) = cli.set(key, &v) {
-                        eprintln!("omni-iuse: {e}");
+                        eprintln!("iuse: {e}");
                         std::process::exit(2);
                     }
                     break;
@@ -1012,7 +1012,7 @@ fn main() {
                     'l' => list = true,
                     'h' => { help(ru); return; }
                     _ => {
-                        eprintln!("omni-iuse: unknown option: -{ch}");
+                        eprintln!("iuse: unknown option: -{ch}");
                         std::process::exit(2);
                     }
                 }
@@ -1028,7 +1028,7 @@ fn main() {
         let val = |i: &mut usize| -> String {
             if let Some(v) = &inline {
                 if v.is_empty() {
-                    eprintln!("omni-iuse: option {flag} requires a value");
+                    eprintln!("iuse: option {flag} requires a value");
                     std::process::exit(2);
                 }
                 return v.clone();
@@ -1037,7 +1037,7 @@ fn main() {
             match args.get(*i) {
                 Some(v) if !v.starts_with('-') || v == "-" => v.clone(),
                 _ => {
-                    eprintln!("omni-iuse: option {flag} requires a value");
+                    eprintln!("iuse: option {flag} requires a value");
                     std::process::exit(2);
                 }
             }
@@ -1047,14 +1047,14 @@ fn main() {
             match inline {
                 None => true,
                 Some(v) => parse_bool(v).unwrap_or_else(|_| {
-                    eprintln!("omni-iuse: option {flag} expects a boolean, got: {v}");
+                    eprintln!("iuse: option {flag} expects a boolean, got: {v}");
                     std::process::exit(2);
                 }),
             }
         };
         let set = |cli: &mut Opts, key: &str, v: String| {
             if let Err(e) = cli.set(key, &v) {
-                eprintln!("omni-iuse: {e}");
+                eprintln!("iuse: {e}");
                 std::process::exit(2);
             }
         };
@@ -1064,7 +1064,7 @@ fn main() {
             }
             "--version" => {
                 if bool_val(&inline, &flag) {
-                    say(&format!("omni-iuse {}", env!("CARGO_PKG_VERSION")));
+                    say(&format!("iuse {}", env!("CARGO_PKG_VERSION")));
                     return;
                 }
             }
@@ -1094,7 +1094,7 @@ fn main() {
             "--padding" => { let v = val(&mut i); set(&mut cli, "padding", v); }
             "--bg" => { let v = val(&mut i); set(&mut cli, "bg", v); }
             _ => {
-                eprintln!("omni-iuse: unknown option: {flag}");
+                eprintln!("iuse: unknown option: {flag}");
                 std::process::exit(2);
             }
         }
@@ -1111,12 +1111,12 @@ fn main() {
                 match load_config(&path) {
                     Ok(cfg) => opts = cfg,
                     Err(e) => {
-                        eprintln!("omni-iuse: {e}");
+                        eprintln!("iuse: {e}");
                         std::process::exit(2);
                     }
                 }
             } else if config_explicit {
-                eprintln!("omni-iuse: cannot read config: {}", path.display());
+                eprintln!("iuse: cannot read config: {}", path.display());
                 std::process::exit(2);
             }
         }
@@ -1130,14 +1130,14 @@ fn main() {
         // Preset fills gaps only; config and CLI already in opts win,
         // including an explicit colour over the preset gradient.
         if let Err(e) = apply_preset(&mut opts, &preset.to_lowercase()) {
-            eprintln!("omni-iuse: {e}");
+            eprintln!("iuse: {e}");
             std::process::exit(2);
         }
     }
 
     // Conflicting requests are errors, not silent precedence.
     let conflict = |msg: &str| -> ! {
-        eprintln!("omni-iuse: {msg}");
+        eprintln!("iuse: {msg}");
         std::process::exit(2);
     };
     if list && list_de { conflict("--list and --list-de conflict"); }
@@ -1192,16 +1192,16 @@ fn main() {
     let layout = opts.layout.clone().unwrap_or_else(|| "banner".into()).to_lowercase();
     let theme = opts.theme.clone().unwrap_or_else(|| "dark".into()).to_lowercase();
     if !["small", "big", "mini"].contains(&banner.as_str()) {
-        eprintln!("omni-iuse: invalid banner: {banner}"); std::process::exit(2);
+        eprintln!("iuse: invalid banner: {banner}"); std::process::exit(2);
     }
     if !["horizontal", "vertical", "diagonal"].contains(&gtype.as_str()) {
-        eprintln!("omni-iuse: invalid gradient-type: {gtype}"); std::process::exit(2);
+        eprintln!("iuse: invalid gradient-type: {gtype}"); std::process::exit(2);
     }
     if !["banner", "compact", "card"].contains(&layout.as_str()) {
-        eprintln!("omni-iuse: invalid layout: {layout}"); std::process::exit(2);
+        eprintln!("iuse: invalid layout: {layout}"); std::process::exit(2);
     }
     if !["dark", "light"].contains(&theme.as_str()) {
-        eprintln!("omni-iuse: invalid theme: {theme}"); std::process::exit(2);
+        eprintln!("iuse: invalid theme: {theme}"); std::process::exit(2);
     }
     let show_logo = opts.logo.unwrap_or(layout != "banner");
     let on = opts.no_color != Some(true) && std::io::stdout().is_terminal()
@@ -1306,7 +1306,7 @@ fn main() {
 
     if opts.export.is_some() {
         if let Err(e) = do_export(&choice, &opts, &layout, &banner, show_logo, ru) {
-            eprintln!("omni-iuse: {e}");
+            eprintln!("iuse: {e}");
             std::process::exit(1);
         }
     } else {
@@ -1439,7 +1439,7 @@ mod tests {
     }
     #[test]
     fn config_hex_and_keys() {
-        let dir = std::env::temp_dir().join("omni-iuse-test-config");
+        let dir = std::env::temp_dir().join("iuse-test-config");
         std::fs::write(&dir, "COLOR=#ff8800 # warm\nLayout=Card\nno_color=true\n").unwrap();
         let opts = load_config(&dir).unwrap();
         assert_eq!(opts.color.as_deref(), Some("#ff8800"));
