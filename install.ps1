@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Installer for omni-iuse by Zukioralian (Windows).
+    Installer for iuse by Zukioralian (Windows).
 
 .EXAMPLE
     .\install.ps1                 # interactive
@@ -23,9 +23,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$Project = 'omni-iuse'
-$Alias = 'iuse'
-$Crate = 'omni-iuse'
+$Project = 'iuse'
+$Alias = ''
+$Crate = 'iuse'
 $GitHubUser = 'Zukioralian'
 $Ru = ($env:LANG -like 'ru*') -or ((Get-Culture).Name -like 'ru*')
 
@@ -49,10 +49,10 @@ function Show-Usage {
   -FromSource    собрать из исходников (git clone + cargo build)
   -FromCrates    cargo install с crates.io
   -Prefix DIR    куда ставить (по умолчанию %LOCALAPPDATA%\omni\bin)
-  -Yes           без вопросов: релиз и алиас $Alias
+  -Yes           без вопросов: релиз
   -Help          эта справка
 
-Без аргументов скрипт спросит способ установки, папку и алиас.
+Без аргументов скрипт спросит способ установки и папку.
 "@
     } else {
         @"
@@ -65,10 +65,10 @@ Options:
   -FromSource    build from source (git clone + cargo build)
   -FromCrates    cargo install from crates.io
   -Prefix DIR    install directory (default %LOCALAPPDATA%\omni\bin)
-  -Yes           no questions: release and the $Alias alias
+  -Yes           no questions: release
   -Help          this help
 
-With no arguments the script asks for the method, directory, and alias.
+With no arguments the script asks for the method and directory.
 "@
     }
 }
@@ -255,7 +255,7 @@ function New-AliasWrapper([string]$Project) {
     Ok "$Alias -> $Project"
 }
 
-if ($Installed.Count -gt 0) {
+if ($Installed.Count -gt 0 -and $Alias) {
     if ($Yes) {
         New-AliasWrapper $Project
     } elseif ($Interactive) {
@@ -290,7 +290,7 @@ if ($pathParts -notcontains $Prefix) {
 
 # ------------------------------------------------------------ summary
 Write-Host ''
-if ($Installed.Count -gt 0) {
+if ($Installed.Count -gt 0 -and $Alias) {
     Write-Host ((Msg 'Готово: ' 'Done: ') + ($Installed -join ' '))
 }
 if ($Failed.Count -gt 0) {

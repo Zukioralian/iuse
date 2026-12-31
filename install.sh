@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installer for omni-iuse by Zukioralian.
+# Installer for iuse by Zukioralian.
 # Installs from GitHub Releases, from source, or from crates.io.
 #
 #   ./install.sh                 interactive
@@ -11,9 +11,9 @@
 
 set -u
 
-PROJECT="omni-iuse"
-ALIAS="iuse"
-CRATE="omni-iuse"
+PROJECT="iuse"
+ALIAS=""
+CRATE="iuse"
 GITHUB_USER="Zukioralian"
 PREFIX="${HOME:-.}/.local/bin"
 PREFIX_SET=0
@@ -89,10 +89,10 @@ usage() {
   --from-source     собрать из исходников (git clone + cargo build)
   --from-crates     cargo install с crates.io
   --prefix DIR      куда ставить (по умолчанию ~/.local/bin)
-  --yes, -y         без вопросов: релиз, алиас $ALIAS создаётся, rc не трогаем
+  --yes, -y         без вопросов: релиз, rc не трогаем
   --help, -h        эта справка
 
-Без аргументов скрипт спросит способ установки, папку и алиас.
+Без аргументов скрипт спросит способ установки и папку.
 EOF
     else
         cat <<EOF
@@ -105,10 +105,10 @@ Options:
   --from-source     build from source (git clone + cargo build)
   --from-crates     cargo install from crates.io
   --prefix DIR      install directory (default ~/.local/bin)
-  --yes, -y         no questions: release, $ALIAS alias created, rc untouched
+  --yes, -y         no questions: release, rc untouched
   --help, -h        this help
 
-With no arguments the script asks for the method, directory, and alias.
+With no arguments the script asks for the method and directory.
 EOF
     fi
 }
@@ -336,7 +336,7 @@ make_alias() { # project
     ln -sf "$1" "$_link" && ok "$_alias -> $1"
 }
 
-if [ -n "$INSTALLED" ]; then
+if [ -n "$INSTALLED" ] && [ -n "$ALIAS" ]; then
     if [ "$YES" = 1 ]; then
         make_alias "$PROJECT"
     elif [ "$INTERACTIVE" = 1 ]; then
@@ -383,7 +383,7 @@ case ":$PATH:" in
                          '%s already mentions %s, leaving it alone.' "$_rc" "$PREFIX"
                 else
                     mkdir -p "$(dirname "$_rc")"
-                    printf '\n# omni-iuse\n%s\n' "$_line" >> "$_rc"
+                    printf '\n# iuse\n%s\n' "$_line" >> "$_rc"
                     ok "$(msgf 'Дописал в %s, перезапусти шелл.' \
                                'Appended to %s, restart your shell.' "$_rc")"
                 fi
