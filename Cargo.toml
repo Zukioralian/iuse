@@ -1,10 +1,10 @@
 [package]
-name = "omni-iuse"
-version = "0.2.0"
+name = "iuse"
+version = "0.2.1"
 edition = "2024"
-description = "I USE <DISTRO> BTW — ASCII-art banners for 454 distros and 109 DEs/WMs"
+description = "I USE <DISTRO> BTW: ASCII-art banners for 454 distros and 109 DEs/WMs"
 license = "MIT"
-repository = "https://github.com/Zukioralian/omni-iuse"
+repository = "https://github.com/Zukioralian/iuse"
 
 exclude = ["screenshots/**", "comparison*", "comparison/**"]
 
