@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Renamed from omni-iuse to iuse. The binary, the crates.io package,
+  the Homebrew formula and the config path `~/.config/iuse/config`
+  all use the new name. The old config path is not read anymore.
+
 ## 0.2.0
 
 - DE/WM database grows from 72 to 109: Noctalia, DankMaterialShell,
@@ -22,7 +28,7 @@
 - Layouts: `--layout banner|compact|card`.
 - Truecolor gradient themes and presets: classic, neon, pastel,
   sunset, ocean, matrix, mono, rainbow. `--theme dark|light`.
-- Config file `~/.config/omni-iuse/config`, key=value, with
+- Config file `~/.config/iuse/config`, key=value, with
   `--config` and `--no-config`. Command line wins over the config,
   both win over the preset.
 - Layouts and the banner respect terminal width, long names wrap
