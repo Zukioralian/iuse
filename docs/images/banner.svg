@@ -26,7 +26,7 @@
     <path d="M792 284 h304 a4 4 0 0 1 4 4 v38 a24 24 0 0 1-24 24 h-264 a24 24 0 0 1-24-24 v-38 a4 4 0 0 1 4-4 z" fill="#141414"/>
 
     <text x="816" y="128" font-weight="700" fill="#a8a8a8">Version</text>
-    <text x="1072" y="128" text-anchor="end" fill="#8a8a8a">0.2.1</text>
+    <text x="1072" y="128" text-anchor="end" fill="#8a8a8a">0.2.2</text>
 
     <text x="816" y="194" font-weight="700" fill="#a8a8a8">Layouts</text>
     <text x="1072" y="194" text-anchor="end" fill="#8a8a8a">3</text>

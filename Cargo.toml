@@ -1,6 +1,6 @@
 [package]
 name = "iuse"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2024"
 description = "I USE <DISTRO> BTW: ASCII-art banners for 454 distros and 109 DEs/WMs"
 license = "MIT"

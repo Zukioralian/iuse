@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+- Release archives for aarch64 Linux and x86_64 macOS are back.
+  All four targets build on one Linux runner with cargo-zigbuild.
+
 ## 0.2.1
 
 - Renamed from omni-iuse to iuse. The binary, the crates.io package,
